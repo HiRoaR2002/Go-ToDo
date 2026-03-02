@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>My Tasks</h1>
+
+    <div class="input-row">
+      <input type="text" id="todoInput" placeholder="Add a task…" autocomplete="off" maxlength="120">
+      <button id="addBtn" onclick="addTodo()">Add</button>
+    </div>
+
+    <div class="filter-row">
+      <button class="filter active" id="filter-all" onclick="setFilter('all')">All</button>
+      <button class="filter" id="filter-active" onclick="setFilter('active')">Active</button>
+      <button class="filter" id="filter-completed" onclick="setFilter('completed')">Done</button>
+    </div>
+
+    <ul id="todoList"></ul>
+
+    <div id="emptyMsg" class="empty hidden">Nothing here yet.</div>
+
+    <div class="footer">
+      <span id="countText"></span>
+      <button id="clearBtn" onclick="clearCompleted()" disabled>Clear done</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
