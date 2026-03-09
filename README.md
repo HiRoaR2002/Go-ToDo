@@ -14,11 +14,13 @@ A simple todo/task manager built with Go and vanilla JavaScript. Uses MySQL for 
 todo-app/
 ├── config/         # Database connection
 ├── controllers/    # HTTP handlers
+├── env/            # Environment variables parsing
 ├── models/         # Todo struct
 ├── repository/     # SQL queries
 ├── public/         # Static frontend (index.html, style.css, script.js)
 ├── main.go
-└── setup.sql       # Database setup script
+├── setup.sql       # Database setup script
+└── .env            # Environment variables (create this)
 ```
 
 ## Getting Started
@@ -45,16 +47,14 @@ CREATE TABLE todos (
 
 ### 2. Configure credentials
 
-Open `main.go` and update the database config with your MySQL username and password:
+Create a `.env` file in the root of the project and add your MySQL database credentials:
 
-```go
-db := config.Connect(config.DBConfig{
-    User:     "root",
-    Password: "your_password",
-    Host:     "127.0.0.1",
-    Port:     "3306",
-    DBName:   "todo_db",
-})
+```env
+DB_USER=root
+DB_PASSWORD=your_password
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_NAME=todo_db
 ```
 
 ### 3. Run
