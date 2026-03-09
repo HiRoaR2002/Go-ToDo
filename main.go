@@ -4,19 +4,26 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+
 	"todo-app/config"
 	"todo-app/controllers"
+	"todo-app/env"
 	"todo-app/repository"
 )
 
 func main() {
+	// Load .env file
+	if err := env.Load(); err != nil {
+		log.Println("No .env file found, relying on environment variables")
+	}
+
 	// --- Database ---
 	db := config.Connect(config.DBConfig{
-		User:     "root",
-		Password: "[PASSWORD]",
-		Host:     "127.0.0.1",
-		Port:     "3306",
-		DBName:   "todo_db",
+		User:     env.DBUser.GetValue(),
+		Password: env.DBPassword.GetValue(),
+		Host:     env.DBHost.GetValue(),
+		Port:     env.DBPort.GetValue(),
+		DBName:   env.DBName.GetValue(),
 	})
 	defer db.Close()
 
