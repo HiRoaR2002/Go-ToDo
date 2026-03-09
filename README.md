@@ -80,3 +80,16 @@ Then open [http://localhost:8080](http://localhost:8080) in your browser.
 - Filter by All / Active / Done
 - Clear all completed tasks at once
 - Keyboard shortcut: press **Enter** to add a task
+
+## Testing
+
+The project includes unit tests for the core components over the following layers, mocking external database interactions via `go-sqlmock`:
+- **Repository layer** (`repository/todo_repo_test.go`): CRUD query verifications.
+- **Controller layer** (`controllers/todo_controller_test.go`): API request/response format validation and integration handling via `net/http/httptest`.
+- **Environment handlers** (`env/env_test.go`): Config loader sanity checks.
+
+To run the full test suite, simply use:
+
+```bash
+go test ./... -v
+```
